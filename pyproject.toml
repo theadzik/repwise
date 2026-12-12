@@ -63,11 +63,11 @@ Issues = "https://github.com/theadzik/repwise/issues"
 # workflow cannot disagree about the answer.
 [dependency-groups]
 release = [
-    "commitizen==4.19.4",
+    "commitizen==4.20.1",
 ]
 dev = [
     { include-group = "release" },
-    "coverage==7.17.3",
+    "coverage==7.17.5",
     "mypy==2.4.1",
     "pre-commit==4.7.0",
     "pytest==9.2.0",
