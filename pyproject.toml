@@ -37,7 +37,7 @@ classifiers = [
 # raises a PR per release. garminconnect in particular has broken
 # authentication before, so the working version is recorded deliberately.
 dependencies = [
-    "garminconnect==0.3.20",
+    "garminconnect==0.3.21",
     "pyyaml==6.0.4",
 ]
 
@@ -67,7 +67,7 @@ release = [
 ]
 dev = [
     { include-group = "release" },
-    "coverage==7.17.5",
+    "coverage==7.18.0",
     "mypy==2.4.1",
     "pre-commit==4.7.0",
     "pytest==9.2.0",
