@@ -1,7 +1,7 @@
 # One image for the service's three commands: api, worker, migrate.
 # The build context is this directory.
 
-FROM dhi.io/node:26.13.1-alpine3.24-dev AS frontend
+FROM dhi.io/node:26.14.0-alpine3.24-dev AS frontend
 
 WORKDIR /frontend
 COPY frontend/package.json frontend/package-lock.json ./
@@ -11,7 +11,7 @@ RUN npm ci --ignore-scripts
 COPY frontend/ ./
 RUN npm run build
 
-FROM dhi.io/python:3.15.2-alpine3.24-dev AS backend
+FROM dhi.io/python:3.15.3-alpine3.24-dev AS backend
 
 COPY --from=ghcr.io/astral-sh/uv:0.13.7 /uv /usr/local/bin/uv
 WORKDIR /backend
@@ -27,7 +27,7 @@ RUN uv sync --frozen --no-dev --no-editable --no-cache
 # The virtualenv's interpreter is a symlink to the one that created it, which
 # the runtime image has at the same path only while both stages are the same
 # Python. Dependabot groups the two tags so that they move together.
-FROM dhi.io/python:3.15.2-alpine3.24
+FROM dhi.io/python:3.15.3-alpine3.24
 
 COPY --from=backend /opt/repwise-web /opt/repwise-web
 COPY --from=frontend /frontend/dist /srv/web
