@@ -26,19 +26,13 @@ updates:
     commit-message:
       prefix: "build"
       include: "scope"
-    # uv does not support grouping by dependency-type, so the runtime
-    # dependencies are named: a new one in [project] dependencies goes here too.
     groups:
-      runtime:
-        patterns:
-          - "garminconnect"
-          - "pyyaml"
-      dev-tooling:
+      cli:
         patterns:
           - "*"
-        exclude-patterns:
-          - "garminconnect"
-          - "pyyaml"
+        update-types:
+          - "minor"
+          - "patch"
 
   - package-ecosystem: "pre-commit"
     directory: "/"
@@ -55,6 +49,9 @@ updates:
       pre-commit-hooks:
         patterns:
           - "*"
+        update-types:
+          - "minor"
+          - "patch"
 
   - package-ecosystem: "github-actions"
     directory: "/"
@@ -71,6 +68,9 @@ updates:
       actions:
         patterns:
           - "*"
+        update-types:
+          - "minor"
+          - "patch"
 
   # The web service, which is a project of its own under web/. Its updates
   # are grouped apart from the CLI's, and all of them are typed `build`, so
@@ -92,6 +92,9 @@ updates:
       web-backend:
         patterns:
           - "*"
+        update-types:
+          - "minor"
+          - "patch"
 
   - package-ecosystem: "npm"
     directory: "/web/frontend"
@@ -110,12 +113,17 @@ updates:
       web-frontend:
         patterns:
           - "*"
+        update-types:
+          - "minor"
+          - "patch"
 
   # Grouped so that the two Python stages move to the same version in one pull
   # request: the virtualenv built in the first only runs in the last while
   # they match.
   - package-ecosystem: "docker"
-    directory: "/web"
+    directories:
+      - "/web"
+      - "/web/test-cluster"
     schedule:
       interval: "weekly"
       day: "friday"
@@ -131,3 +139,29 @@ updates:
       web-images:
         patterns:
           - "*"
+        update-types:
+          - "minor"
+          - "patch"
+
+  # The local stack in web/compose.yaml. repwise-web is the image that file
+  # builds itself, not one any registry publishes.
+  - package-ecosystem: "docker-compose"
+    directory: "/web"
+    schedule:
+      interval: "weekly"
+      day: "friday"
+    cooldown:
+      default-days: 7
+    ignore:
+      - dependency-name: "repwise-web"
+    labels:
+      - "dependencies"
+    commit-message:
+      prefix: "build"
+    groups:
+      web-compose:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
