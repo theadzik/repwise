@@ -19,11 +19,11 @@ requires-python = ">=3.14"
 dependencies = [
     "alembic==1.20.1",
     "cryptography==50.0.2",
-    "fastapi==0.165.1",
-    "psycopg[binary]==3.3.9",
+    "fastapi==0.167.0",
+    "psycopg[binary]==3.3.10",
     "repwise==3.5.1",
     "sqlalchemy==2.1.10",
-    "uvicorn==0.55.0",
+    "uvicorn==0.56.0",
     # What uvicorn serves the Garmin login's WebSocket with.
     "websockets==17.4",
 ]
@@ -34,7 +34,7 @@ repwise-web = "repwise_web.cli:main"
 [dependency-groups]
 dev = [
     # What FastAPI's test client is built on.
-    "httpx2==2.18.0",
+    "httpx2==2.18.1",
     "pytest==9.2.0",
 ]
 
