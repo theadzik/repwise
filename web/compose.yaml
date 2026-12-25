@@ -76,7 +76,7 @@ services:
     stop_grace_period: 630s
 
   proxy:
-    image: nginx:1.29-alpine
+    image: nginx:1.31-alpine
     volumes:
       - ./compose/nginx.conf:/etc/nginx/nginx.conf:ro
     ports:
